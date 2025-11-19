@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --spacing-content: clamp(16px, 5vw, 64px);
+}
+
+@utility content {
+  @apply px-content mx-auto w-full max-w-7xl;
+}
+
+@utility clickable {
+  @apply relative cursor-pointer transition-colors hover:bg-black/5 active:bg-black/10 active:transition-none;
+}
+
+@utility inline-link {
+  @apply hover:underline;
+}
+
+.clickable.active {
+  @apply bg-neutral-50 font-semibold;
+}
+
+.clickable.active:before {
+  content: "";
+  @apply absolute top-0 left-0 block h-full w-1 bg-neutral-900;
+}
+
+@media (min-width: 800px) {
+  :root {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    font-size: 20px;
+  }
+}
